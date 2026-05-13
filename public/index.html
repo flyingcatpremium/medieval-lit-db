@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">Medieval Literature Database · 中世纪文学数据库</title>
+  <meta name="description" content="A bilingual database of medieval literary works (500–1500 CE). 中世纪文学作品双语数据库。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="brand-mark">⚜</span>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="brand.title">Medieval Literature Database</h1>
+          <p class="brand-sub"  data-i18n="brand.sub">中世纪文学数据库 · 500–1500 CE</p>
+        </div>
+      </div>
+
+      <nav class="lang-toggle" aria-label="language">
+        <button class="lang-btn is-active" data-lang-set="en">EN</button>
+        <button class="lang-btn"           data-lang-set="zh">中</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2 class="hero-title" data-i18n="hero.title">A bilingual catalog of the medieval canon.</h2>
+      <p class="hero-sub" data-i18n="hero.sub">Search, filter, and explore literary works from the European, Byzantine, Norse, Celtic, Arabic, and Persian worlds.</p>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-n" data-stat="works">—</span><span class="stat-l" data-i18n="stats.works">Works</span></div>
+        <div class="stat"><span class="stat-n" data-stat="authors">—</span><span class="stat-l" data-i18n="stats.authors">Authors</span></div>
+        <div class="stat"><span class="stat-n" data-stat="regions">—</span><span class="stat-l" data-i18n="stats.regions">Regions</span></div>
+        <div class="stat"><span class="stat-n" data-stat="languages">—</span><span class="stat-l" data-i18n="stats.languages">Languages</span></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input type="search" id="search" autocomplete="off"
+               data-i18n-placeholder="controls.search"
+               placeholder="Search title, author, or summary…" />
+      </div>
+
+      <div class="filter-row">
+        <label class="filter">
+          <span data-i18n="controls.period">Period</span>
+          <select id="filter-period"><option value="" data-i18n="controls.all">All</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="controls.region">Region</span>
+          <select id="filter-region"><option value="" data-i18n="controls.all">All</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="controls.language">Language</span>
+          <select id="filter-language"><option value="" data-i18n="controls.all">All</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="controls.author">Author</span>
+          <select id="filter-author"><option value="" data-i18n="controls.all">All</option></select>
+        </label>
+        <label class="filter">
+          <span data-i18n="controls.sort">Sort</span>
+          <select id="filter-sort">
+            <option value="year_asc"  data-i18n="controls.sort.year_asc">Year ascending</option>
+            <option value="year_desc" data-i18n="controls.sort.year_desc">Year descending</option>
+            <option value="title_en"  data-i18n="controls.sort.title_en">Title (EN)</option>
+            <option value="title_zh"  data-i18n="controls.sort.title_zh">Title (ZH)</option>
+          </select>
+        </label>
+        <button id="reset-filters" class="ghost-btn" data-i18n="controls.reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="results-meta">
+        <span id="results-count" data-i18n="results.loading">Loading…</span>
+        <button id="open-submit" class="ghost-btn" data-i18n="results.submit">+ Submit a work</button>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.note">Built with Cloudflare Pages + D1. Open data, open source. · 基于 Cloudflare Pages 与 D1 构建。开放数据，开源代码。</p>
+    </div>
+  </footer>
+
+  <!-- Work detail dialog -->
+  <dialog id="detail" class="detail">
+    <button class="dialog-close" data-close-dialog aria-label="close">×</button>
+    <article id="detail-body"></article>
+  </dialog>
+
+  <!-- Submission dialog -->
+  <dialog id="submit" class="detail">
+    <button class="dialog-close" data-close-dialog aria-label="close">×</button>
+    <article>
+      <h3 data-i18n="submit.title">Submit a medieval work</h3>
+      <p class="muted" data-i18n="submit.note">Submissions are queued for review and will appear in the catalog once approved.</p>
+      <form id="submit-form" class="submit-form">
+        <label><span data-i18n="submit.title_en">Title (EN) *</span><input name="title_en" required /></label>
+        <label><span data-i18n="submit.title_zh">Title (中文)</span><input name="title_zh" /></label>
+        <label><span data-i18n="submit.author_name">Author</span><input name="author_name" /></label>
+        <label><span data-i18n="submit.year_written">Approx. year (CE)</span><input type="number" name="year_written" min="300" max="1600" /></label>
+        <label><span data-i18n="submit.region">Region</span><input name="region" /></label>
+        <label><span data-i18n="submit.language">Language</span><input name="language" /></label>
+        <label class="full"><span data-i18n="submit.summary">Summary</span><textarea name="summary" rows="4"></textarea></label>
+        <label><span data-i18n="submit.submitter">Your name (optional)</span><input name="submitter" /></label>
+        <div class="submit-actions">
+          <button type="submit" class="primary-btn" data-i18n="submit.send">Submit</button>
+          <span id="submit-status" class="muted" aria-live="polite"></span>
+        </div>
+      </form>
+    </article>
+  </dialog>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

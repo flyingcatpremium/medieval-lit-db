@@ -1,0 +1,20 @@
+{
+  "name": "medieval-lit-db",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bilingual (EN/中文) medieval literature database — Cloudflare Pages + Functions + D1.",
+  "scripts": {
+    "dev":          "wrangler pages dev public --d1=DB=medieval_lit --local",
+    "db:create":    "wrangler d1 create medieval_lit",
+    "db:schema":    "wrangler d1 execute medieval_lit --file=./schema.sql --remote",
+    "db:seed":      "wrangler d1 execute medieval_lit --file=./seed.sql --remote",
+    "db:reset":     "npm run db:schema && npm run db:seed",
+    "db:schema:local": "wrangler d1 execute medieval_lit --file=./schema.sql --local",
+    "db:seed:local":   "wrangler d1 execute medieval_lit --file=./seed.sql --local",
+    "db:reset:local":  "npm run db:schema:local && npm run db:seed:local",
+    "deploy":       "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}

@@ -1,0 +1,11 @@
+name = "medieval-lit-db"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "public"
+
+# D1 binding — `database_id` is filled in after you run `wrangler d1 create`.
+# See README for setup. The binding name `DB` is referenced from the Functions
+# in `functions/api/*.js` as `env.DB`.
+[[d1_databases]]
+binding       = "DB"
+database_name = "medieval_lit"
+database_id   = "REPLACE_WITH_YOUR_D1_ID"
